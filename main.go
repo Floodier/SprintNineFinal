@@ -15,6 +15,10 @@ const (
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
 
+	if size <= 0 {
+		return []int{}
+	}
+
 	slice := make([]int, size)
 
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
@@ -69,24 +73,14 @@ func maxChunks(data []int) int {
 		go func(index int, chunk []int) {
 			defer wg.Done()
 
-			maxVal := chunk[0]
-			for _, val := range chunk {
-				if val > maxVal {
-					maxVal = val
-				}
-			}
-			maxSlice[index] = maxVal
+			maxSlice[index] = maximum(data)
+
 		}(i, data[start:end])
 	}
 	wg.Wait()
 
-	result := maxSlice[0]
+	result := maximum(maxSlice)
 
-	for i := 1; i < CHUNKS; i++ {
-		if maxSlice[i] > result {
-			result = maxSlice[i]
-		}
-	}
 	return result
 
 }
